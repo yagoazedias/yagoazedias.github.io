@@ -1,6 +1,7 @@
 ---
 title: "13x Faster: Optimizing Pulso's ETL from 57 Minutes to 4.4 Minutes"
 date: 2026-02-27
+topic: Pulso
 tags:
   - clojure
   - postgresql

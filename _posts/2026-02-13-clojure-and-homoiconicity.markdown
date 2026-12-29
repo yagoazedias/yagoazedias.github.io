@@ -1,6 +1,7 @@
 ---
 title: "Clojure and Homoiconicity: When Code Is Data"
 date: 2026-02-13
+topic: Clojure
 tags:
   - programming
   - languages

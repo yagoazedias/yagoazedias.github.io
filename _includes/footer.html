@@ -1,5 +1,9 @@
-{% include base_path %}
-
-<div class="page__footer-copyright">
-  &copy; {{ site.time | date: '%Y' }} {{ site.name | default: site.title }}
-</div>
+<footer class="footer">
+  <span>&copy; {{ site.time | date: '%Y' }} {{ site.name }}</span>
+  <span class="footer__links">
+    <a href="https://github.com/{{ site.author.github }}">GitHub</a>
+    <a href="https://www.linkedin.com/in/{{ site.author.linkedin }}">LinkedIn</a>
+    <a href="mailto:{{ site.author.email }}">Email</a>
+    <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+  </span>
+</footer>

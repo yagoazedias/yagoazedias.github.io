@@ -2,6 +2,7 @@
 title: "How I use Herdr across my MacBook and desktop"
 excerpt: "I started using Herdr to keep track of Claude Code and Codex sessions. Now I use it to run heavier workloads on my desktop while I work from my MacBook Air."
 date: 2026-12-28
+topic: Agents
 tags:
   - herdr
   - ai

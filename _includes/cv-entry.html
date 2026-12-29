@@ -1,0 +1,9 @@
+<div class="cv-entry">
+  <span class="cv-entry__dates">{{ include.item.dates }}</span>
+  <h3>{{ include.item.role }}{% if include.item.company %} · {{ include.item.company }}{% endif %}</h3>
+  {% if include.item.details.size == 1 %}
+  <p>{{ include.item.details.first }}</p>
+  {% else %}
+  <ul>{% for line in include.item.details %}<li>{{ line }}</li>{% endfor %}</ul>
+  {% endif %}
+</div>

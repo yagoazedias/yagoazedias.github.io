@@ -1,6 +1,7 @@
 ---
 title: "Pulso: Building a Production-Grade ETL Pipeline in an Afternoon with Claude Code"
 date: 2026-02-15
+topic: Pulso
 tags:
   - clojure
   - postgresql

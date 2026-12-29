@@ -1,0 +1,78 @@
+# Content of the CV page (_pages/cv.html)
+experience:
+  - dates: "Jun 2025 – Present"
+    role: "Senior Software Engineer"
+    company: "Nubank"
+    details:
+      - "Rio de Janeiro, Brazil"
+  - dates: "Oct 2023 – Jun 2025"
+    role: "Staff Software Engineer"
+    company: "Grupo OLX"
+    details:
+      - "Led FinOps initiatives reducing cloud spending, contributing to annual savings in the hundreds of thousands of dollars"
+      - "Developed and maintained a Server-Driven UI platform using Kotlin, Node.js, AWS DocumentDB, and AWS RDS"
+      - "Led the planning and revitalization of OLX's automotive financing project with Santander and Bradesco integrations"
+  - dates: "Jun 2022 – Oct 2023"
+    role: "Senior Software Engineer"
+    company: "Grupo OLX"
+    details:
+      - "Led migration of transactions from Zap Imoveis to improve company integrations"
+      - "Collaborated with the Payments Team to consolidate all transactions into the same Adyen account, ERP, and Salesforce"
+  - dates: "Dec 2021 – Jun 2022"
+    role: "Software Engineer"
+    company: "Nubank"
+    details:
+      - "Integrated digital wallets (Apple Pay, Google Pay, Samsung Pay), focusing on Samsung Pay with Mastercard Token Connect"
+      - "Worked with Clojure, Kafka, and Flutter"
+  - dates: "Sep 2019 – Dec 2021"
+    role: "Software Engineer / Senior Software Engineer"
+    company: "OLX Brasil"
+    details:
+      - "Specializing in Python (Flask), React, Golang, and AWS"
+      - "Led Pix payment integration, built scalable event-driven systems, and ensured LGPD compliance"
+      - "Contributed to OLX's subscription payments page and migrated infra to Kubernetes"
+  - dates: "May 2018 – Sep 2019"
+    role: "Junior / Software Engineer"
+    company: "Bemobi"
+    details:
+      - "Built React Native apps (Clube de Descontos, Oi Gastronomia)"
+      - "Worked with Go, Java, JavaScript, PHP (Laravel), AWS (RDS, Lambda, Glue, Athena), Spring Boot, Docker, MongoDB, SQS"
+  - dates: "Oct 2017 – May 2018"
+    role: "Frontend Developer Trainee"
+    company: "Elevential Digital Solutions"
+    details:
+      - "Built full web frontends for Cobrafin and Arane, integrating Django Rest Framework and PagSeguro"
+  - dates: "May 2017 – Oct 2017"
+    role: "Software Developer Intern"
+    company: "Bemobi"
+    details:
+      - "Worked on AppsClub (Android App Store) with Android Native, Spring Boot, and Golang"
+  - dates: "Aug 2016 – Sep 2016"
+    role: "Summer Intern"
+    company: "Outra Coisa"
+    details:
+      - "Built scalable apps with Ruby on Rails and PostgreSQL"
+
+education:
+  - dates: "2017 – 2023"
+    role: "B.S. in Information Systems"
+    details:
+      - "Universidade Federal Fluminense"
+  - dates: "2014 – 2017"
+    role: "High School, Digital Game Programming"
+    details:
+      - "Colégio Estadual José Leite Lopes, NAVE"
+
+skills:
+  - name: "Languages"
+    items: "Python, Golang, Kotlin, Clojure, Java, JavaScript/TypeScript, PHP"
+  - name: "Frontend"
+    items: "React, React Native, Flutter"
+  - name: "Backend"
+    items: "Flask, Spring Boot, Node.js, Laravel"
+  - name: "Cloud & Infra"
+    items: "AWS (RDS, Lambda, EC2, DocumentDB, Glue, Athena, SQS), Kubernetes, Docker"
+  - name: "Data & Messaging"
+    items: "Kafka, MongoDB, PostgreSQL"
+  - name: "Spoken Languages"
+    items: "Portuguese (Native), English (Professional Working), French (Elementary)"

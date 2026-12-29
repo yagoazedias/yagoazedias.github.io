@@ -1,0 +1,22 @@
+---
+title: "CV"
+heading: "Curriculum vitae"
+permalink: /cv/
+sections: true
+redirect_from:
+  - /resume
+---
+
+<h2 id="experience">Experience</h2>
+{% for item in site.data.resume.experience %}{% include cv-entry.html item=item %}{% endfor %}
+
+<h2 id="education">Education</h2>
+{% for item in site.data.resume.education %}{% include cv-entry.html item=item %}{% endfor %}
+
+<h2 id="skills">Skills</h2>
+<dl class="skills">
+  {% for skill in site.data.resume.skills %}
+  <dt>{{ skill.name | escape }}</dt>
+  <dd>{{ skill.items | escape }}</dd>
+  {% endfor %}
+</dl>

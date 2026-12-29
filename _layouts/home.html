@@ -1,0 +1,20 @@
+---
+layout: default
+---
+<section class="intro">
+  <h1>{{ page.heading }}</h1>
+  <p>{{ page.intro }}</p>
+</section>
+
+{% assign latest = site.posts.first %}
+<a class="latest" href="{{ latest.url | relative_url }}">
+  <span class="latest__meta">Latest · {{ latest.date | date: "%b %-d, %Y" }} · {% include read-time.html content=latest.content %} min</span>
+  <h2 class="latest__title">{{ latest.title | smartify }}</h2>
+  <span class="latest__excerpt">{{ latest.excerpt | markdownify | strip_html | strip_newlines | truncatewords: 40 }}</span>
+</a>
+
+<div class="post-list">
+  {% for post in site.posts offset: 1 %}
+    {% include archive-single.html heading="h2" %}
+  {% endfor %}
+</div>
