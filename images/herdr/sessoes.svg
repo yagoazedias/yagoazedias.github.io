@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 402" font-family="Menlo, monospace" font-size="18" fill="#e4ecf0">
+<title>Three terminals, one pending reply</title>
+<rect width="820" height="402" rx="16" fill="#101822"/>
+<g transform="translate(30 29)"><circle r="6" fill="#f38276"/><circle cx="21" r="6" fill="#fbc866"/><circle cx="42" r="6" fill="#8ad7bb"/></g>
+<text x="790" y="35" text-anchor="end" font-size="14" letter-spacing="2" fill="#acbdcb">SAMPLE WORKSPACE</text>
+<rect x="18" y="56" width="380" height="328" rx="9" fill="#1d2834" stroke="#ffbf68" stroke-width="2"/>
+<rect x="411" y="56" width="391" height="160" rx="9" fill="#1d2834"/>
+<rect x="411" y="228" width="391" height="156" rx="9" fill="#1d2834"/>
+<path d="M18 110H398M411 110H802M411 282H802" stroke="#364454"/>
+<g font-weight="bold"><text x="38" y="90">Claude Code</text><text x="432" y="90">Codex</text><text x="432" y="262">Logs</text></g>
+<g fill="#ffcc86"><circle cx="269" cy="84" r="5"/><text x="284" y="90">waiting</text></g>
+<g fill="#7de2cd"><circle cx="665" cy="84" r="5"/><text x="680" y="90">done</text></g>
+<g fill="#96b1c9"><text x="38" y="149">~/api</text><text x="432" y="148">~/app</text><text x="432" y="320">GET /orders      200</text><text x="432" y="353">GET /orders/42   404</text></g>
+<text x="38" y="194">I found the cause.</text><text x="38" y="223">Should I fix the test?</text>
+<rect x="37" y="252" width="342" height="38" rx="5" fill="#3c3935"/>
+<text x="48" y="277" fill="#ffcc86">› Yes</text><text x="70" y="317">No</text>
+<text x="38" y="361" fill="#ffcc86" font-size="16">Waiting for 20 min</text>
+<text x="432" y="184">PR reviewed. Two comments.</text>
+</svg>
