@@ -1,31 +1,19 @@
----
-layout: compress
----
-
-{% include base_path %}
-
 <!doctype html>
-<html lang="{{ site.locale | slice: 0,2 }}" class="no-js"{% if site.site_theme == "dark" %} data-theme="dark"{% endif %}>
+<html lang="{{ site.locale | slice: 0,2 }}">
   <head>
     {% include head.html %}
     {% include head/custom.html %}
   </head>
-
   <body>
-
-    {% include browser-upgrade.html %}
-    {% include masthead.html %}
-
-    {{ content }}
-
-    <div class="page__footer">
-      <footer>
-        {% include footer/custom.html %}
-        {% include footer.html %}
-      </footer>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="topbar" aria-hidden="true"></div>
+    <div class="wrap{% if page.layout == 'home' %} wrap--wide{% endif %}">
+      {% include masthead.html %}
+      <main id="main">
+        {{ content }}
+      </main>
+      {% include footer.html %}
     </div>
-
-    {% include scripts.html %}
-
+    {% include analytics.html %}
   </body>
 </html>

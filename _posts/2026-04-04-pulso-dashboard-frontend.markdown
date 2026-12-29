@@ -1,6 +1,7 @@
 ---
 title: "Pulso Dashboard: From Zero to a Tested, CI-Ready Dashboard in Under an Hour"
 date: 2026-04-04
+topic: Pulso
 tags:
   - python
   - django

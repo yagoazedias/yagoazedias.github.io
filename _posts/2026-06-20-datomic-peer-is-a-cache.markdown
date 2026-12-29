@@ -1,6 +1,7 @@
 ---
 title: "The Datomic Peer Is a Cache. Here's What That Means Under Load"
 date: 2026-06-20
+topic: Datomic
 tags:
   - clojure
   - datomic

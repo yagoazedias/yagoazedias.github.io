@@ -1,6 +1,7 @@
 ---
 title: "Adding a Progress Bar to a Streaming ETL Pipeline"
 date: 2026-02-28
+topic: Pulso
 tags:
   - clojure
   - etl
