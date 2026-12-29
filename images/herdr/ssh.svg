@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 365" font-family="system-ui,sans-serif" text-anchor="middle" fill="#e4ecf0">
+<title>MacBook to desktop over SSH</title>
+<defs>
+<pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1" fill="#2b394a"/></pattern>
+<g id="fan" stroke="#79dbcd" fill="none"><circle r="24"/><circle r="8"/><path d="M0 -8Q-5 -19 8 -22M0 8Q5 19 -8 22M8 0Q19 -5 22 8M-8 0Q-19 5 -22 -8"/></g>
+</defs>
+<rect width="820" height="365" rx="16" fill="#101822"/><rect width="820" height="365" fill="url(#grid)"/>
+<g stroke-width="3" stroke-linejoin="round">
+<rect x="64" y="66" width="234" height="145" rx="10" fill="#1a2834" stroke="#ccdfee"/>
+<rect x="76" y="78" width="210" height="120" rx="3" fill="#101822"/>
+<path d="M42 211H320L305 224H57Z" fill="#65798b" stroke="#ccdfee"/>
+<path d="M132 78V198M132 141H286" stroke="#354957"/>
+<path d="M87 99H117M87 114H110M87 129H114M147 111H232M147 126H188M147 174H206" stroke="#65839c"/>
+<path d="M147 97H203M147 159H245M147 185H157" stroke="#7de2cd"/>
+<path d="M335 149H484" stroke="#ffcc86" stroke-dasharray="6 6"/>
+<path d="M344 140L334 149L344 158M475 140L485 149L475 158" stroke="#ffcc86" fill="none"/>
+<path d="M547 35H667L716 61V224H595L547 198Z" stroke="#93eadb" fill="#1a2d39"/>
+<path d="M547 35L595 61H716M595 61V224" fill="none" stroke="#93eadb"/>
+<path d="M558 99L584 113M558 109L584 123M558 119L584 133M558 129L584 143" stroke="#539995"/>
+<path d="M612 78H658" stroke="#93eadb"/><circle cx="697" cy="78" r="3" fill="#ffcc86"/>
+</g>
+<use href="#fan" x="655" y="121"/><use href="#fan" x="655" y="181"/>
+<text x="410" y="128" font-family="Menlo,monospace" font-weight="bold" font-size="24" fill="#ffcc86">SSH</text>
+<g font-size="24" font-weight="bold"><text x="181" y="272">MacBook Air M5</text><text x="632" y="272">Desktop</text></g>
+<g font-size="19"><text x="181" y="303" fill="#bdcfe0">Herdr app</text><text x="181" y="330" fill="#bdcfe0">Keyboard and display</text><text x="632" y="303" fill="#93eadb">herdr-core and agents</text><text x="632" y="330" fill="#93eadb">Code, containers and tests</text></g>
+</svg>

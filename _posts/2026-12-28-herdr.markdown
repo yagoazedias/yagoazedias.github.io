@@ -1,0 +1,104 @@
+---
+title: "How I use Herdr across my MacBook and desktop"
+excerpt: "I started using Herdr to keep track of Claude Code and Codex sessions. Now I use it to run heavier workloads on my desktop while I work from my MacBook Air."
+date: 2026-12-28
+tags:
+  - herdr
+  - ai
+  - coding-agents
+  - terminal
+  - ssh
+permalink: /posts/2026/12/herdr/
+---
+
+One of the first things I installed on my new [M5 MacBook Air](https://www.apple.com/newsroom/2026/03/apple-introduces-the-new-macbook-air-with-m5/) was [Herdr](https://herdr.dev/). I thought I’d spend a few minutes setting up my usual terminal panes. Instead, I found a new [desktop app](https://github.com/herdrdev/herdr-app) and a much better way to use the computer I already had at home.
+
+My manager, Cassio, recommended Herdr when I was looking for a way to manage multiple coding agent sessions. I’d been interested in [Paradev](https://paradev.com/), still called [Superset](https://paradev.com/blog/a-new-name) at the time, but I didn’t have access to a MacBook back then.
+
+And this still bugs me. Long before coding agents came along, [Electron](https://www.electronjs.org/) had already made it easier to maintain a desktop app across macOS, Windows, and Linux by sharing most of the code. Now that we have AI to help with the platform-specific work too, why the hell wouldn’t you try to ship on as many platforms as possible from day one?
+
+I get that every OS comes with its own quirks, and someone still has to test and maintain each version. But it’s especially frustrating when the whole point of the tool is to help developers ship software faster, and I’m stuck waiting for it to run on my machine.
+
+So I took Cassio’s advice and gave Herdr a try.
+
+## Keeping track of what needs my attention
+
+The [original Herdr](https://herdr.dev/tui/) is a terminal multiplexer. You can split the screen into panes, run a different agent in each one, and group them into named workspaces. That alone was enough to get me hooked.
+
+Say I ask [Claude Code](https://code.claude.com/docs/en/overview) to investigate a failing test, then open [Codex](https://developers.openai.com/codex/cli/) to review a pull request in another project. I might keep a third pane open for the application logs. When I come back twenty minutes later, I want to know whether Claude has spent that time investigating the failure or waiting for me to answer a question.
+
+<figure>
+  <img src="/images/herdr/sessoes.svg" alt="Claude Code waits for input while Codex finishes a review and a third pane displays application logs." />
+  <figcaption>An example workspace with two agents and a log stream.</figcaption>
+</figure>
+
+I like how Herdr handles this. An agent can report its status directly to the terminal using a control sequence called [OSC 7501](https://herdr.dev/core/). Herdr uses that signal to show which agents are working, which have finished, and which need input. You can even have a shell script report its status the same way.
+
+## One window, two machines
+
+The biggest surprise when I installed Herdr on the Air was how easy it was to bring sessions from another machine into the same sidebar. It had never occurred to me that an [SSH](https://www.openssh.org/) connection to the next room could be this useful.
+
+My Air has 16 GB of RAM, which is plenty for most of my personal projects. Things get a little tighter when I need to spin up a database, a message broker, and a few containers to run integration tests. That’s usually when I switch to my desktop. It has a 12th-gen Core i9, 32 GB of RAM, 2 TB of storage, and an [RTX 3080](https://www.nvidia.com/en-us/geforce/graphics-cards/30-series/rtx-3080-3080ti/) with 12 GB of VRAM.
+
+Until recently, switching to my desktop also meant getting out of bed.
+
+<figure>
+  <img src="/images/herdr/ssh.svg" alt="The MacBook connects over SSH to the desktop, where herdr-core manages the agents alongside the project files and tests." />
+  <figcaption>My setup at home. The Air displays the session while the desktop runs the tests.</figcaption>
+</figure>
+
+Now I can have this blog’s repository open locally on the Air and a Claude Code session running on the desktop right below it in Herdr. If I ask Claude to run the integration tests, the desktop starts the containers and runs the suite. The project files live there too, so any uncommitted changes on my Mac stay on my Mac.
+
+Here’s what that looks like with the [Herdr CLI](https://herdr.dev/core/). This example assumes that [<code>ssh desktop</code>](https://man.openbsd.org/ssh_config) already works, that the remote machine has [<code>herdr-core</code>](https://github.com/herdrdev/herdr-core) set up, and that Claude Code is available there.
+
+```sh
+# Add the machine using its SSH alias
+hc machine add desktop
+
+# Start Claude Code in the background on the desktop
+hc run --on desktop --bg claude
+
+# List sessions on both machines
+hc ls
+```
+
+The part I appreciate most is being able to close the lid halfway through a test run. The desktop keeps the terminal session alive through <code>herdr-core</code>. When I open the Air again, I can pick up where I left off. The desktop does need to stay on. After a reboot, Herdr can reopen a shell in the same directory, but I’ll have to restart the agent.
+
+There’s one detail worth knowing if you started with the terminal version like I did. The original TUI runs its own server, and the desktop app uses <code>herdr-core</code>. [They keep separate sessions](https://herdr.dev/), so an agent you started in the TUI won’t show up in the desktop app.
+
+## Letting the agent customize Herdr
+
+The [desktop app](https://herdr.dev/download/) runs on macOS, Linux, and Windows. What caught my eye about the interface was how differently people use the same information. Take these two layouts from the community gallery.
+
+<figure>
+  <a href="https://assets.herdr.dev/previews/78cf3d576805db2fd0d8e6dc2936ce17fc224252b00cc16a496b2fe265785aa2.png"><img loading="lazy" src="https://assets.herdr.dev/previews/78cf3d576805db2fd0d8e6dc2936ce17fc224252b00cc16a496b2fe265785aa2.png" alt="Herdr’s Kanban layout groups agent sessions into columns." /></a>
+  <figcaption>Kanban by dougcunha, from the <a href="https://herdr.dev/gallery/">Herdr gallery</a>.</figcaption>
+</figure>
+
+A Kanban board makes sense to me when I’m thinking about tasks. If I just want to scan a long list of sessions and see what’s changed, I can see the appeal of an airport departures board.
+
+<figure>
+  <a href="https://assets.herdr.dev/previews/bf16a19be889b945d8abf015c740e441a5c81fdd8fc0ccafe924725ff185ce08.png"><img loading="lazy" src="https://assets.herdr.dev/previews/bf16a19be889b945d8abf015c740e441a5c81fdd8fc0ccafe924725ff185ce08.png" alt="Herdr’s Departures layout displays sessions like flights on an airport departures board." /></a>
+  <figcaption>Departures by adamentwistle, from the <a href="https://herdr.dev/gallery/">Herdr gallery</a>.</figcaption>
+</figure>
+
+The interesting bit is that you can ask the agent you’re already using to change the interface around it. Herdr keeps an [<code>AGENTS.md</code>](https://agents.md/) file in <code>~/.config/herdr-app/</code> that explains how to edit layouts, shortcuts, and individual components.
+
+I’d probably start with something smaller than a whole new layout. Based on the [examples in the guide](https://herdr.dev/guide/), here’s what I’d ask for.
+
+> Read ~/.config/herdr-app/AGENTS.md and add a timer to each tab. When an agent needs my input, show how long it’s been waiting.
+
+That’s the number I’d actually want to see when I come back to a project.
+
+## Where I draw the line
+
+There’s also a [mobile app](https://herdr.dev/mobile/) for iPhone, iPad, and Android. It lets you see which agents need a response, open the terminal, and reply from your phone.
+
+<figure>
+  <a href="https://herdr.dev/mobile/"><img loading="lazy" style="display:block;max-width: min(100%, 270px);margin:auto" src="https://herdr.dev/mobile/inbox.webp" alt="The Herdr inbox on an iPhone lists agents waiting for input first." /></a>
+  <figcaption>The inbox on iPhone. Image from <a href="https://herdr.dev/mobile/">Herdr Mobile</a>.</figcaption>
+</figure>
+
+I haven’t tried it yet. I know myself well enough to know what “I’ll just check on that test run” would do to my evenings.
+
+I’m still exploring the desktop app, but Herdr is already my default for personal projects. I started using it because I kept losing track of terminal sessions. What keeps me using it now is that I can leave a project on the machine best suited to run it and still work on it from wherever I happen to be.
